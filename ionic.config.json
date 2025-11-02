@@ -1,0 +1,7 @@
+{
+  "name": "jugueriaApp",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
