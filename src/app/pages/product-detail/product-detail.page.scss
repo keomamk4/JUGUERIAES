@@ -1,0 +1,50 @@
+.image-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+
+  img {
+    width: 100%;
+    max-width: 300px;
+    border-radius: 15px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+  }
+}
+
+.details-container {
+  h2 {
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+
+  .price {
+    font-size: 1.2rem;
+    color: #0c8f3f;
+    font-weight: 600;
+    margin-bottom: 15px;
+  }
+
+  .description, .benefits {
+    margin-bottom: 20px;
+
+    h3 {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    p, li {
+      color: #555;
+      line-height: 1.4;
+    }
+
+    ul {
+      list-style-type: disc;
+      padding-left: 20px;
+    }
+  }
+
+  ion-button {
+    margin-top: 20px;
+  }
+}

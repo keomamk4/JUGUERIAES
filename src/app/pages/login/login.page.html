@@ -1,0 +1,24 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Iniciar Sesión</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <h2>Esmeralda Express</h2>
+  <ion-item>
+    <ion-input placeholder="Correo electrónico" [(ngModel)]="email"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-input placeholder="Contraseña" [(ngModel)]="password" type="password"></ion-input>
+  </ion-item>
+
+  <ion-button expand="block" color="dark" (click)="loginEmail()">Continuar</ion-button>
+
+  <ion-button expand="block" fill="outline" color="medium" (click)="loginGoogle()">
+    <ion-icon name="logo-google"></ion-icon>&nbsp; Iniciar con Google
+  </ion-button>
+
+  <ion-button expand="block" fill="clear" color="medium" (click)="continueGuest()">Continuar como Invitado</ion-button>
+</ion-content>

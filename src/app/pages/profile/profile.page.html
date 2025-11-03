@@ -1,0 +1,44 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Mi Perfil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ng-container *ngIf="user; else noUser">
+    <div class="profile-container">
+      <img
+        *ngIf="user.photoURL; else defaultAvatar"
+        [src]="user.photoURL"
+        alt="Foto de perfil"
+        class="profile-pic"
+      />
+      <ng-template #defaultAvatar>
+        <ion-icon name="person-circle-outline" class="profile-icon"></ion-icon>
+      </ng-template>
+
+      <h2>{{ user.displayName || 'Usuario' }}</h2>
+      <p>{{ user.email }}</p>
+    </div>
+
+    <ion-list>
+      <ion-item button (click)="logout()">
+        <ion-icon name="log-out-outline" slot="start"></ion-icon>
+        <ion-label>Cerrar sesión</ion-label>
+      </ion-item>
+    </ion-list>
+  </ng-container>
+
+  <ng-template #noUser>
+    <div class="no-user">
+      <ion-icon name="alert-circle-outline"></ion-icon>
+      <p>No se encontró información del usuario.</p>
+      <ion-button expand="block" color="primary" routerLink="/login">
+        Iniciar sesión
+      </ion-button>
+    </div>
+  </ng-template>
+</ion-content>

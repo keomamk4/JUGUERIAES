@@ -1,0 +1,35 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ product?.name }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content *ngIf="product" class="ion-padding">
+  <div class="image-container">
+    <img [src]="product.image" alt="{{ product.name }}" />
+  </div>
+
+  <div class="details-container">
+    <h2>{{ product.name }}</h2>
+    <p class="price">S/. {{ product.price | number:'1.2-2' }}</p>
+
+    <div class="description">
+      <h3>Descripción</h3>
+      <p>{{ product.description }}</p>
+    </div>
+
+    <div class="benefits" *ngIf="product.benefits?.length">
+      <h3>Beneficios</h3>
+      <ul>
+        <li *ngFor="let benefit of product.benefits">{{ benefit }}</li>
+      </ul>
+    </div>
+
+    <ion-button expand="block" color="dark" (click)="addToCart()">
+      Agregar al carrito
+    </ion-button>
+  </div>
+</ion-content>
